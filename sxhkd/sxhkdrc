@@ -1,0 +1,84 @@
+#
+# wm independent hotkeys
+# Restart wallpaper loop
+super + shift + w
+    ~/.config/bspwm/scripts/restart_wallpaper.sh
+
+# increase gap
+super + alt + k
+    bspc config window_gap $(( $(bspc config window_gap) + 1 ))
+
+# decrease gap safely (min 0)
+super + alt + j
+    bspc config window_gap $(( $(bspc config window_gap) > 0 ? $(bspc config window_gap) - 1 : 0 ))
+
+# toggle fullscreen for active window
+super + shift + f
+    bspc node -t ~fullscreen
+
+# bluetooth tui
+super + shift + b
+    alacritty -e bluetuith
+# volume down (Fn + F2)
+XF86AudioLowerVolume
+    wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%- --limit 1.0
+
+# volume up (Fn + F3)
+XF86AudioRaiseVolume
+    wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+ --limit 1.0
+
+# mute toggle (Fn + F1)
+XF86AudioMute
+    wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+
+# brightness down (Fn + F9)
+XF86MonBrightnessDown
+    brightnessctl set 5%-
+
+# brightness up (Fn + F10)
+XF86MonBrightnessUp
+    brightnessctl set +5%
+
+# Launch VS Code, Alacritty, and Zen Browser
+super + {v,c,b,i,g,t,s}
+    { code, alacritty, zen-browser, idea, github-desktop, AyuGram, spotify }
+
+# make sxhkd reload its configuration files:
+super + Escape
+	pkill -USR1 -x sxhkd
+# minecraft
+super + w
+	 __NV_PRIME_RENDER_OFFLOAD=1 __GLX_VENDOR_LIBRARY_NAME=nvidia java -jar /home/meow/Downloads/minecraft/SKlauncher-3.2.18.jar
+	 
+# close and kill
+super + {_,shift + }q
+	bspc node -{c,k}
+# quit/restart bspwm
+super + alt + {q,r}
+	bspc {quit,wm -r}
+
+# focus or send to the given desktop
+super + {_,shift + }{1-9,0}
+	bspc {desktop -f,node -d} '^{1-9,10}'
+
+# focus window in a given direction
+super + {h,j,k,l}
+    bspc node -f {west,south,north,east}
+
+# move (send) window in a given direction
+super + shift + {h,j,k,l}
+    bspc node -s {west,south,north,east}
+
+# resize window
+super + ctrl + {h,j,k,l}
+    bspc node -z {left -20 0,down 0 20,up 0 -20,right 20 0}
+
+super + space
+    bspc node -t ~floating
+	
+# move floating window
+super + button2
+    bspc node -v
+
+# super + shift + c
+#     ~/.config/bspwm/scripts/center.sh
