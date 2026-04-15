@@ -14,7 +14,7 @@ super + r
 
 # Quick launch apps
 super + {v,c,b,i,g,t,s}
-    { code, alacritty, google-chrome-stable, idea, github-desktop, telegram-desktop, spotify }
+    { code, alacritty, google-chrome-stable, idea, github-desktop, Telegram, spotify }
 
 # Bluetooth TUI
 super + shift + b
