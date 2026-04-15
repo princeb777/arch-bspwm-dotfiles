@@ -28,7 +28,19 @@ alias grep='grep --color=auto'
 PS1="\[\e[1;32m\]\u@\h \[\e[1;34m\]\w\[\e[0m\]$ "
 
 # Cargo environment
-. "$HOME/.cargo/env"
+[ -f "$HOME/.cargo/env" ] && . "$HOME/.cargo/env"
 alias bt="bluetuith"
 
 export PATH=$PATH:/home/meow/.spicetify
+export PATH="$HOME/.local/bin:$PATH"
+
+export PATH="$HOME/.cargo/bin:$PATH"
+
+lfcd () {
+    tmp="$(mktemp)"
+    lf -last-dir-path="$tmp" "$@"
+    if [ -f "$tmp" ]; then
+        cd "$(cat "$tmp")"
+        rm -f "$tmp"
+    fi
+}

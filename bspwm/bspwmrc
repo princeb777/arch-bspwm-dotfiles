@@ -1,18 +1,8 @@
 #! /bin/sh
-# Source the pywal colors
-. "${HOME}/.cache/wal/colors.sh"
+export GTK_THEME=Adwaita-dark
+pgrep -x sxhkd > /dev/null || sxhkd &
 
-# Start picom in background
-#pgrep -x picom > /dev/null || picom --config ~/.config/picom/picom.conf &
-
-# Start wallpaper changer in background (check if already running)
-#pgrep -f wallpaper.sh > /dev/null || ~/.config/bspwm/scripts/wallpaper.sh &
-
-# Start sxhkd if not running
-#pgrep -x sxhkd > /dev/null || sxhkd &
-
-# Set desktops
-bspc monitor -d I II III IV V VI VII VIII IX X
+bspc monitor -d 1 2 3 4 5 6 7 8 9 10
 
 # BSPWM settings
 bspc config border_width         0
@@ -27,3 +17,8 @@ bspc rule -a Chromium desktop='^2'
 bspc rule -a mplayer2 state=floating
 bspc rule -a Kupfer.py focus=on
 bspc rule -a Screenkey manage=off
+
+#Auto start
+# picom --config ~/.config/picom/picom.conf &
+pgrep -x picom > /dev/null || picom --config ~/.config/picom/picom.conf &
+pgrep -f wallpaper.sh > /dev/null || ~/.config/bspwm/scripts/wallpaper.sh &
